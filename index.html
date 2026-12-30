@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>胡富堂｜AI 應用開發與資料分析履歷</title>
+    <meta name="description" content="專注於 Python 開發、電腦視覺應用、機器學習分群分析與台股金融數據追蹤的個人履歷。" />
+    <link rel="icon" href="./favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ---- Dark Mode (default) ---- */
+      :root {
+        --text: #e6edf3;
+        --text-secondary: #9198a1;
+        --text-muted: #656d76;
+        --bg: #0d1117;
+        --bg-raised: #161b22;
+        --border: #21262d;
+        --border-light: #30363d;
+        --accent: #58a6ff;
+        --accent-glow: rgba(88, 166, 255, 0.15);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      /* ---- Light Mode ---- */
+      body.light {
+        --text: #1f2328;
+        --text-secondary: #57606a;
+        --text-muted: #8c959f;
+        --bg: #f6f8fa;
+        --bg-raised: #ffffff;
+        --border: #d0d7de;
+        --border-light: #afb8c1;
+        --accent: #0969da;
+        --accent-glow: rgba(9, 105, 218, 0.1);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* ---- Dyslexia-friendly base typography ---- */
+      body {
+        font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.85;
+        letter-spacing: 0.03em;
+        word-spacing: 0.06em;
+        font-feature-settings:
+          "kern" 1,
+          "calt" 1;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* ---- Language visibility ---- */
+      [data-lang="en"] {
+        display: none !important;
+      }
+      body.en [data-lang="zh"] {
+        display: none !important;
+      }
+      body.en [data-lang="en"] {
+        display: revert !important;
+      }
+      body.en div.section-title[data-lang="en"] {
+        display: flex !important;
+      }
+
+      /* ---- Top Bar ---- */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 20px;
+        pointer-events: none;
+      }
+
+      .top-bar > * {
+        pointer-events: auto;
+      }
+
+      /* ---- Lang Toggle ---- */
+      .lang-toggle {
+        display: flex;
+        background: var(--bg-raised);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 100px;
+        overflow: hidden;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow);
+      }
+
+      .lang-toggle button {
+        padding: 8px 14px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        letter-spacing: 0.08em;
+      }
+
+      .lang-toggle button.active {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 100px;
+      }
+
+      .lang-toggle button:hover:not(.active) {
+        color: var(--text);
+      }
+
+      /* ---- Icon Buttons in top bar ---- */
+      .top-btn {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--bg-raised);
+        border: 1px solid var(--border-light);
+        border-radius: 100px;
+        padding: 8px 16px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .top-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .top-btn:hover svg {
+        fill: var(--accent);
+      }
+
+      .top-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: var(--text-secondary);
+        transition: fill 0.2s;
+        flex-shrink: 0;
+      }
+
+      /* ---- Hero ---- */
+      .hero {
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 116px 24px 80px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-avatar {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--border-light);
+        margin: 0 auto 28px;
+        display: block;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+      }
+
+      .hero-avatar:hover {
+        transform: scale(1.04);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        word-spacing: normal;
+        margin-bottom: 10px;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .hero-contact {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 32px;
+      }
+
+      .hero-contact a,
+      .hero-contact > span {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        transition: color 0.2s;
+        font-weight: 500;
+      }
+
+      .hero-contact a:hover {
+        color: var(--accent);
+      }
+      .hero-contact a:hover svg {
+        fill: var(--accent);
+      }
+
+      .hero-contact svg {
+        width: 15px;
+        height: 15px;
+        fill: var(--text-muted);
+        flex-shrink: 0;
+        transition: fill 0.2s;
+      }
+
+      /* ---- CTA Buttons ---- */
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 32px;
+      }
+
+      .btn-primary {
+        padding: 12px 26px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.88;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px var(--accent-glow);
+      }
+
+      .btn-secondary {
+        padding: 12px 26px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-secondary:hover {
+        color: var(--text);
+        border-color: var(--text-muted);
+        transform: translateY(-2px);
+      }
+
+      /* ---- Contact Modal ---- */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal {
+        background: var(--bg-raised);
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 36px 32px 32px;
+        max-width: 460px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        position: relative;
+        transform: translateY(24px) scale(0.97);
+        transition: transform 0.25s ease;
+      }
+
+      .modal-overlay.open .modal {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        font-size: 0;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+      }
+
+      .modal-close:hover {
+        color: var(--text);
+        background: var(--bg);
+        border-color: var(--border);
+      }
+
+      .modal-close svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .modal h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      .modal-subtitle {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+        line-height: 1.5;
+      }
+
+      .modal-contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .modal-contact-item:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+
+      .modal-contact-item:hover .modal-icon {
+        background: var(--accent-glow);
+      }
+      .modal-contact-item:hover .modal-icon svg {
+        fill: var(--accent);
+      }
+
+      .modal-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+
+      .modal-icon svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-muted);
+        transition: fill 0.2s;
+      }
+
+      .modal-contact-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .modal-contact-label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+      .modal-contact-value {
+        font-size: 0.88rem;
+        color: inherit;
+        font-weight: 600;
+      }
+
+      /* ---- Container ---- */
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding: 0 32px;
+        }
+      }
+
+      /* ---- Section ---- */
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .section-alt {
+        background: var(--bg-raised);
+      }
+
+      /* ---- Skill Tags ---- */
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill-tag {
+        background: var(--bg-raised);
+        color: var(--text-secondary);
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+        cursor: default;
+      }
+
+      .skill-tag:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-glow);
+        transform: translateY(-2px);
+      }
+
+      /* ---- Timeline ---- */
+      .timeline-item {
+        position: relative;
+        padding-left: 32px;
+        padding-bottom: 48px;
+        border-left: 2px solid var(--border);
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        background: var(--border-light);
+        border-radius: 50%;
+        border: 3px solid var(--bg);
+        transition: background-color 0.2s;
+      }
+
+      .section-alt .timeline-item::before {
+        border-color: var(--bg-raised);
+      }
+      .timeline-item:first-child::before {
+        background: var(--accent);
+      }
+      .timeline-item:hover::before {
+        background: var(--accent);
+      }
+
+      .timeline-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+
+      .timeline-date {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
+      .timeline-location {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .timeline-role {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      .timeline-company {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .timeline-desc {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.9;
+      }
+      .timeline-desc ul {
+        margin-top: 6px;
+        padding-left: 18px;
+      }
+      .timeline-desc li {
+        margin-bottom: 5px;
+      }
+
+      /* ---- Language Cards ---- */
+      .languages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+      }
+
+      .lang-card {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        transition: all 0.2s;
+      }
+
+      .lang-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-light);
+        box-shadow: var(--shadow);
+      }
+      .lang-card .name {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+        font-size: 0.95rem;
+      }
+      .lang-card .level {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+      .lang-dots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .lang-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--border-light);
+      }
+
+      .lang-dots span.filled {
+        background: var(--accent);
+      }
+
+      /* ---- Reference / Milestone Cards ---- */
+      .refs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 14px;
+      }
+
+      .ref-card {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        transition: all 0.2s;
+      }
+
+      .ref-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-light);
+        box-shadow: var(--shadow);
+      }
+
+      .ref-header {
+        margin-bottom: 14px;
+      }
+      .ref-name {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 0.975rem;
+        margin-bottom: 2px;
+      }
+      .ref-company {
+        font-size: 0.8rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* ---- Extras ---- */
+      .extras-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .extra-tag {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.2s;
+      }
+
+      .extra-tag:hover {
+        border-color: var(--border-light);
+        color: var(--text);
+      }
+
+      .extra-tag svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /* ---- Footer ---- */
+      .footer {
+        background: var(--bg);
+        color: var(--text-muted);
+        text-align: center;
+        padding: 36px 24px;
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* ================================================================
+     PRINT STYLES
+     ================================================================ */
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        body {
+          background: #fff !important;
+          color: #111 !important;
+          font-size: 10.5px;
+          line-height: 1.55;
+          word-spacing: normal;
+          letter-spacing: normal;
+        }
+
+        .top-bar,
+        .hero-cta,
+        .modal-overlay,
+        .footer {
+          display: none !important;
+        }
+
+        .hero {
+          padding: 24px 24px 18px !important;
+          background: #111 !important;
+          border-bottom: none !important;
+        }
+
+        .hero-avatar {
+          width: 72px !important;
+          height: 72px !important;
+          margin-bottom: 10px !important;
+        }
+        .hero h1 {
+          font-size: 1.5rem !important;
+          color: #fff !important;
+          margin-bottom: 2px !important;
+        }
+        .hero .subtitle {
+          font-size: 0.82rem !important;
+          color: #bbb !important;
+        }
+        .hero-contact {
+          margin-top: 10px !important;
+          gap: 14px !important;
+          flex-wrap: wrap !important;
+        }
+        .hero-contact a,
+        .hero-contact > span {
+          font-size: 0.68rem !important;
+          color: rgba(255, 255, 255, 0.65) !important;
+          gap: 5px !important;
+        }
+        .hero-contact svg {
+          fill: rgba(255, 255, 255, 0.45) !important;
+          width: 11px !important;
+          height: 11px !important;
+        }
+
+        .container {
+          max-width: 100% !important;
+          padding: 0 20px !important;
+        }
+        .section {
+          padding: 14px 0 !important;
+        }
+        .section-alt {
+          background: #fff !important;
+        }
+        .section-title {
+          margin-bottom: 10px !important;
+          font-size: 0.65rem !important;
+          color: #555 !important;
+          letter-spacing: 2px !important;
+        }
+        .section-title::after {
+          background: #ccc !important;
+        }
+
+        .skills-grid {
+          gap: 4px !important;
+        }
+        .skill-tag {
+          background: #fff !important;
+          color: #333 !important;
+          border: 1px solid #ccc !important;
+          padding: 2px 8px !important;
+          font-size: 0.68rem !important;
+          border-radius: 4px !important;
+        }
+
+        .timeline-item {
+          padding-bottom: 10px !important;
+          padding-left: 18px !important;
+          border-left: 1px solid #ccc !important;
+          page-break-inside: avoid;
+        }
+        .timeline-item::before {
+          left: -5px !important;
+          width: 9px !important;
+          height: 9px !important;
+          background: #777 !important;
+          border-color: #fff !important;
+          border-width: 2px !important;
+        }
+        .timeline-role {
+          font-size: 0.9rem !important;
+          color: #111 !important;
+          margin-bottom: 1px !important;
+        }
+        .timeline-company {
+          font-size: 0.72rem !important;
+          color: #444 !important;
+          margin-bottom: 4px !important;
+        }
+        .timeline-date {
+          font-size: 0.68rem !important;
+          color: #333 !important;
+        }
+        .timeline-location {
+          font-size: 0.68rem !important;
+          color: #666 !important;
+        }
+        .timeline-desc {
+          font-size: 0.73rem !important;
+          color: #333 !important;
+          line-height: 1.5 !important;
+        }
+        .timeline-desc ul {
+          padding-left: 14px !important;
+        }
+        .timeline-desc li {
+          margin-bottom: 2px !important;
+        }
+
+        .languages-grid {
+          gap: 5px !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+        }
+        .lang-card {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          padding: 7px 10px !important;
+          border-radius: 6px !important;
+        }
+        .lang-card .name {
+          font-size: 0.78rem !important;
+          color: #111 !important;
+        }
+        .lang-card .level {
+          font-size: 0.62rem !important;
+          color: #666 !important;
+          margin-bottom: 6px !important;
+        }
+        .lang-dots span {
+          background: #ddd !important;
+          width: 7px !important;
+          height: 7px !important;
+        }
+        .lang-dots span.filled {
+          background: #333 !important;
+        }
+
+        .extras-list {
+          gap: 5px !important;
+        }
+        .extra-tag {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          color: #333 !important;
+          padding: 5px 12px !important;
+          font-size: 0.72rem !important;
+          border-radius: 6px !important;
+          break-inside: avoid;
+        }
+        .extra-tag svg {
+          fill: #555 !important;
+          width: 12px !important;
+          height: 12px !important;
+        }
+
+        .refs-grid {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 8px !important;
+        }
+        .ref-card {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          padding: 10px 13px !important;
+          border-radius: 8px !important;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .ref-name {
+          font-size: 0.82rem !important;
+          color: #111 !important;
+        }
+        .ref-company {
+          font-size: 0.7rem !important;
+          color: #555 !important;
+        }
+
+        @page {
+          margin: 12mm 14mm;
+          size: A4;
+        }
+      }
+
+      /* ---- Responsive ---- */
+      @media (max-width: 768px) {
+        .refs-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero {
+          padding: 90px 16px 50px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero-contact {
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+        }
+        .hero-cta {
+          flex-direction: column;
+          align-items: center;
+        }
+        .top-bar {
+          padding: 12px 12px;
+          gap: 6px;
+        }
+        .top-btn span {
+          display: none;
+        }
+        .top-btn {
+          padding: 9px 11px;
+        }
+        .top-btn svg {
+          width: 16px;
+          height: 16px;
+        }
+        .languages-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .refs-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 40px 0;
+        }
+        .modal {
+          padding: 28px 20px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== 頂端工具列 ===== -->
+    <div class="top-bar">
+      <button class="top-btn" onclick="window.print()" aria-label="下載履歷">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+        <span data-lang="zh">下載履歷</span><span data-lang="en">Download CV</span>
+      </button>
+      <div class="lang-toggle">
+        <button id="btnZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="top-btn" id="themeToggle" onclick="toggleTheme()" aria-label="切換深淺色">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10A5 5 0 0012 7zM2 13h2a1 1 0 000-2H2a1 1 0 000 2zm18 0h2a1 1 0 000-2h-2a1 1 0 000 2zM11 2v2a1 1 0 002 0V2a1 1 0 00-2 0zm0 18v2a1 1 0 002 0v-2a1 1 0 00-2 0zM5.99 4.58a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06z" /></svg>
+        <span id="themeLabel" data-lang="zh">淺色模式</span><span id="themeLabelEn" data-lang="en">Light mode</span>
+      </button>
+    </div>
+
+    <!-- ===== 聯絡視窗 ===== -->
+    <div class="modal-overlay" id="contactModal" onclick="if (event.target === this) closeContactModal();">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="modal-close" onclick="closeContactModal()" aria-label="關閉">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+        <h2 data-lang="zh">聯絡方式</h2><h2 data-lang="en">Contact Links</h2>
+        <p class="modal-subtitle" data-lang="zh">歡迎透過以下管道與我聯繫或瀏覽我的技術專案。</p>
+        <p class="modal-subtitle" data-lang="en">Feel free to reach out or explore my technical projects below.</p>
+        <div class="modal-contact-list">
+          <a href="mailto:your.email@example.com" class="modal-contact-item">
+            <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg></div>
+            <div class="modal-contact-text">
+              <span class="modal-contact-label"><span data-lang="zh">電子信箱</span><span data-lang="en">Email</span></span>
+              <span class="modal-contact-value">your.email@example.com</span>
+            </div>
+          </a>
+          <a href="https://github.com/qw789412-stack" target="_blank" rel="noopener noreferrer" class="modal-contact-item">
+            <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+            <div class="modal-contact-text">
+              <span class="modal-contact-label">GitHub</span>
+              <span class="modal-contact-value">github.com/qw789412-stack</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 個人簡介 ===== -->
+    <header class="hero">
+      <div class="hero-inner">
+        <img class="hero-avatar" src="./avatar.jpg" alt="個人頭像" onerror="this.style.display = 'none'" />
+        <h1 data-lang="zh">胡富堂</h1><h1 data-lang="en">Steve Hu</h1>
+        <div class="subtitle" data-lang="zh">AI 應用開發者｜電腦視覺實作、資料分析與台股基本面研究</div>
+        <div class="subtitle" data-lang="en">AI Application Developer | Computer Vision, Data Analysis &amp; Taiwan Stock Research</div>
+        <div class="hero-contact">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg>
+            <span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span>
+          </span>
+          <a href="mailto:your.email@example.com">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
+            your.email@example.com
+          </a>
+          <a href="https://github.com/qw789412-stack" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg>
+            github.com/qw789412-stack
+          </a>
+        </div>
+        <div class="hero-cta">
+          <button onclick="openContactModal()" class="btn-primary">
+            <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg>
+            <span data-lang="zh">聯絡我</span><span data-lang="en">Contact Me</span>
+          </button>
+          <a href="https://github.com/qw789412-stack" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg>
+            <span data-lang="zh">GitHub 頁面</span><span data-lang="en">GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 專長 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">核心技能與專長</div><div class="section-title" data-lang="en">Skills &amp; Technologies</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Python (3.10 / 3.12 / 3.14)</span>
+        <span class="skill-tag" data-lang="zh">電腦視覺 (OpenCV)</span><span class="skill-tag" data-lang="en">Computer Vision (OpenCV)</span>
+        <span class="skill-tag">RetinaFace / MediaPipe</span>
+        <span class="skill-tag">Ultralytics YOLO</span>
+        <span class="skill-tag">OCR (fast_plate_ocr)</span>
+        <span class="skill-tag">PyTorch (CPU) / TensorFlow</span>
+        <span class="skill-tag" data-lang="zh">資料清洗與分析 (CSV / Pandas)</span><span class="skill-tag" data-lang="en">Data Analysis (CSV / Pandas)</span>
+        <span class="skill-tag" data-lang="zh">非監督式分群 (K-Means / DBSCAN / GMM)</span><span class="skill-tag" data-lang="en">Clustering (K-Means / DBSCAN / GMM)</span>
+        <span class="skill-tag">Anaconda / Conda</span>
+        <span class="skill-tag">MQTT (paho-mqtt)</span>
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag" data-lang="zh">本地端 AI 部署 (CPU 最佳化)</span><span class="skill-tag" data-lang="en">Local AI Deployment (CPU)</span>
+        <span class="skill-tag" data-lang="zh">台股基本面分析</span><span class="skill-tag" data-lang="en">Taiwan Stock Analysis</span>
+      </div>
+    </div></div>
+
+    <!-- ===== 實作專案與經歷 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">AI 實作專案與經歷</div><div class="section-title" data-lang="en">Projects &amp; Experience</div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026-12</span></span>
+          <span class="timeline-location"><span data-lang="zh">Anaconda DeepFace 環境 (Windows)</span><span data-lang="en">Anaconda DeepFace Env (Windows)</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">RetinaFace 人臉偵測與角度對齊系統</div>
+        <div class="timeline-role" data-lang="en">RetinaFace Face Detection &amp; Alignment</div>
+        <div class="timeline-company">Python 3.10 · TensorFlow 2.10 · OpenCV 4.8</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>建置獨立的 Anaconda <code>DeepFace</code> 虛擬環境，排除 <code>numpy 1.26.4</code> 與 <code>absl</code> 等套件相依性衝突。</li>
+            <li>實作 <code>RetinaFace.detect_faces</code> 與 <code>extract_faces(..., align=True)</code>，完成人臉區域偵測與臉部角度自動對齊前處理。</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Configured an isolated Anaconda <code>DeepFace</code> environment, resolving dependency conflicts for <code>numpy 1.26.4</code> and <code>absl</code>.</li>
+            <li>Implemented <code>RetinaFace.detect_faces</code> and <code>extract_faces(..., align=True)</code> for face detection and automatic pose alignment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026-12</span></span>
+          <span class="timeline-location"><span data-lang="zh">AI 數據分析專案</span><span data-lang="en">Data Science Project</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">AI4I 2020 預測性維護分群分析報告</div>
+        <div class="timeline-role" data-lang="en">AI4I 2020 Predictive Maintenance Clustering</div>
+        <div class="timeline-company">K-Means · DBSCAN · GMM · Feature Engineering</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>設計並建立關鍵物理特徵，包含溫差（<code>temp_diff</code>）、功率（<code>power_W</code>）與應變（<code>strain</code>）。</li>
+            <li>系統性比較 K-Means（K=3 / K=4）、DBSCAN 與 GMM 等分群演算法表現，並轉化為結構化簡報大綱。</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Engineered physical features including <code>temp_diff</code>, <code>power_W</code>, and <code>strain</code> for industrial sensor data.</li>
+            <li>Compared K-Means (K=3/K=4), DBSCAN, and GMM clustering models and translated quantitative findings into a presentation outline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026-11</span></span>
+          <span class="timeline-location"><span data-lang="zh">本機 CPU 環境 (Python 3.12)</span><span data-lang="en">Local CPU Env (Python 3.12)</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">即時臉部特徵點與車牌辨識系統開發</div>
+        <div class="timeline-role" data-lang="en">Facial Landmark &amp; License Plate OCR Systems</div>
+        <div class="timeline-company">MediaPipe · Ultralytics YOLO · fast_plate_ocr</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>開發 <code>facelancemark.py</code> 臉部關鍵點偵測腳本，解決 MediaPipe API 版本與 OpenCV 視窗相容性問題。</li>
+            <li>開發 <code>plate.py</code> 車牌偵測與 OCR 辨識流程，整合 Ultralytics YOLO 與 <code>fast_plate_ocr</code> 於 CPU 環境流暢執行。</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Built <code>facelancemark.py</code> for facial landmark detection, resolving MediaPipe API versioning and OpenCV HighGUI issues.</li>
+            <li>Developed <code>plate.py</code> integrating Ultralytics YOLO and <code>fast_plate_ocr</code> for CPU-friendly license plate detection and text recognition.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026-10 – 至今</span></span>
+          <span class="timeline-location"><span data-lang="zh">財務數據與自動化追蹤</span><span data-lang="en">Financial Data Automation</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">台股財報數據清洗與雙週期研究追蹤</div>
+        <div class="timeline-role" data-lang="en">Taiwan Stock Data Cleaning &amp; Automated Briefings</div>
+        <div class="timeline-company">Python CSV · EPS · Revenue &amp; Peer Benchmarking</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>完成台積電（2330）歷史股價 CSV 資料解析與清洗實作，並建立個人觀察股清單（宏捷科、志聖、德宏、凱威、榮科、建榮）。</li>
+            <li>透過每週一、週四自動化排程，持續追蹤 Q1–Q3 EPS、近三個月營收變化與同業表現比較。</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Completed CSV parsing and data cleaning for TSMC (2330) historical stock data and maintained a watchlist (宏捷科, 志聖, 德宏, 凱威, 榮科, 建榮).</li>
+            <li>Established twice-weekly automated briefings to track Q1–Q3 EPS, 3-month revenue comparisons, and industry peer benchmarks.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div></div></div>
+
+    <!-- ===== 進修與學習背景 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">進修與學習背景</div><div class="section-title" data-lang="en">Education &amp; Training</div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026-10 – 2026-12</span></span>
+          <span class="timeline-location"><span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">AI 應用與 Python 程式設計實戰課程</div>
+        <div class="timeline-role" data-lang="en">Applied AI &amp; Python Programming Coursework</div>
+        <div class="timeline-company" data-lang="zh">模組化實作訓練（Day 3 / Day 6 / Day 8 專案）</div>
+        <div class="timeline-company" data-lang="en">Hands-on Modular Training (Day 3 / Day 6 / Day 8)</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>涵蓋 CSV 財務數據處理、電腦視覺（OpenCV / MediaPipe / YOLO）、人臉偵測對齊與 MQTT 物聯網通訊（<code>paho-mqtt</code>）。</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Covered CSV financial data parsing, computer vision (OpenCV / MediaPipe / YOLO), face alignment, and MQTT messaging (<code>paho-mqtt</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </div></div>
+
+    <!-- ===== 語言 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">語言能力</div><div class="section-title" data-lang="en">Languages</div>
+      <div class="languages-grid">
+        <div class="lang-card">
+          <div class="name" data-lang="zh">中文（繁體）</div><div class="name" data-lang="en">Traditional Chinese</div>
+          <div class="level" data-lang="zh">母語</div><div class="level" data-lang="en">Native</div>
+          <div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+        </div>
+        <div class="lang-card">
+          <div class="name" data-lang="zh">英文</div><div class="name" data-lang="en">English</div>
+          <div class="level" data-lang="zh">技術文件閱讀與溝通</div><div class="level" data-lang="en">Technical Reading</div>
+          <div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+        </div>
+      </div>
+    </div></div></div>
+
+    <!-- ===== 探索領域與工具 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">正在探索與常用環境</div><div class="section-title" data-lang="en">Exploration &amp; Environment</div>
+      <div class="extras-list">
+        <div class="extra-tag">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+          <span data-lang="zh">Windows PowerShell 5.1 &amp; 多環境 Python 管理</span>
+          <span data-lang="en">Windows PowerShell 5.1 &amp; Multi-env Python</span>
+        </div>
+        <div class="extra-tag">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+          <span data-lang="zh">輕量級本地端 LLM（Ollama / llama.cpp / Whisper）</span>
+          <span data-lang="en">Local LLMs (Ollama / llama.cpp / Whisper)</span>
+        </div>
+        <div class="extra-tag">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+          <span data-lang="zh">Qdrant 向量資料庫與 MQTT 訊息串流</span>
+          <span data-lang="en">Qdrant Vector DB &amp; MQTT Messaging</span>
+        </div>
+      </div>
+    </div></div>
+
+    <!-- ===== 學習與實作里程碑 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">2026 實作里程碑</div><div class="section-title" data-lang="en">2026 Milestones</div>
+      <div class="refs-grid">
+        <div class="ref-card">
+          <div class="ref-header">
+            <div class="ref-name">2026-10</div>
+            <div class="ref-company" data-lang="zh">完成台積電 (2330) CSV 歷史股價清洗作業</div>
+            <div class="ref-company" data-lang="en">TSMC (2330) CSV data cleaning script</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-header">
+            <div class="ref-name">2026-11</div>
+            <div class="ref-company" data-lang="zh">部署 MediaPipe 臉部特徵點與 YOLO 車牌 OCR</div>
+            <div class="ref-company" data-lang="en">MediaPipe landmark &amp; YOLO plate OCR</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-header">
+            <div class="ref-name">2026-12</div>
+            <div class="ref-company" data-lang="zh">完成 AI4I 2020 分群分析簡報與模型比較</div>
+            <div class="ref-company" data-lang="en">AI4I 2020 clustering analysis presentation</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-header">
+            <div class="ref-name">2026-12</div>
+            <div class="ref-company" data-lang="zh">建置 Anaconda DeepFace / RetinaFace 對齊流程</div>
+            <div class="ref-company" data-lang="en">Anaconda DeepFace / RetinaFace alignment</div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+
+    <footer class="footer">
+      <span data-lang="zh">© 2026 胡富堂｜個人履歷網頁</span>
+      <span data-lang="en">© 2026 Steve Hu | Personal Résumé</span>
+    </footer>
+
+    <script>
+      var TITLE = {
+        zh: "胡富堂｜AI 應用開發與資料分析履歷",
+        en: "Steve Hu – AI & Data Analysis Résumé"
+      };
+      function setLang(lang) {
+        document.body.classList.toggle("en", lang === "en");
+        document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+        document.getElementById("btnZh").classList.toggle("active", lang !== "en");
+        document.getElementById("btnEn").classList.toggle("active", lang === "en");
+        document.title = lang === "en" ? TITLE.en : TITLE.zh;
+        localStorage.setItem("lang", lang);
+      }
+      function toggleTheme() {
+        var isLight = document.body.classList.toggle("light");
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+        updateThemeButton(isLight);
+      }
+      function updateThemeButton(isLight) {
+        var icon = document.getElementById("themeIcon");
+        var labelZh = document.getElementById("themeLabel");
+        var labelEn = document.getElementById("themeLabelEn");
+        if (isLight) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>';
+          labelZh.textContent = "深色模式";
+          labelEn.textContent = "Dark mode";
+        } else {
+          icon.innerHTML = '<path d="M12 7a5 5 0 100 10A5 5 0 0012 7zM2 13h2a1 1 0 000-2H2a1 1 0 000 2zm18 0h2a1 1 0 000-2h-2a1 1 0 000 2zM11 2v2a1 1 0 002 0V2a1 1 0 00-2 0zm0 18v2a1 1 0 002 0v-2a1 1 0 00-2 0zM5.99 4.58a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06z"/>';
+          labelZh.textContent = "淺色模式";
+          labelEn.textContent = "Light mode";
+        }
+      }
+      function openContactModal() {
+        document.getElementById("contactModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeContactModal() {
+        document.getElementById("contactModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeContactModal();
+      });
+      (function () {
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light");
+          updateThemeButton(true);
+        }
+        if (localStorage.getItem("lang") === "en") setLang("en");
+      })();
+    </script>
+  </body>
+</html>
